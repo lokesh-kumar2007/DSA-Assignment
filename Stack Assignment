@@ -1,0 +1,129 @@
+class Node {
+    int data;
+    Node next;
+
+    Node(int data) {
+        this.data = data;
+    }
+}
+class Stack {
+    Node top;
+    int count;
+    void push(int x) {
+        Node n = new Node(x);
+        n.next = top;
+        top = n;
+        count++;
+    }
+    int pop() {
+        if (isEmpty()) {
+            System.out.println("Stack Underflow");
+            return -1;
+        }
+
+        int x = top.data;
+        top = top.next;
+        count--;
+        return x;
+    }
+
+    int peek() {
+        if (isEmpty())
+            return -1;
+        return top.data;
+    }
+
+    boolean isEmpty() {
+        return top == null;
+    }
+
+    int size() {
+        return count;
+    }
+
+    void display() {
+        Node t = top;
+        while (t != null) {
+            System.out.print(t.data + " ");
+            t = t.next;
+        }
+        System.out.println();
+    }
+
+    void reverse() {
+        Node prev = null, curr = top, next;
+        while (curr != null) {
+            next = curr.next;
+            curr.next = prev;
+            prev = curr;
+            curr = next;
+        }
+        top = prev;
+    }
+
+    int middle() {
+        if (isEmpty())
+            return -1;
+
+        Node slow = top, fast = top;
+
+        while (fast != null && fast.next != null) {
+            slow = slow.next;
+            fast = fast.next.next;
+        }
+        return slow.data;
+    }
+
+    static String reverseString(String s) {
+        Stack st = new Stack();
+
+        for (int i = 0; i < s.length(); i++)
+            st.push(s.charAt(i));
+
+        String ans = "";
+        while (!st.isEmpty())
+            ans += (char) st.pop();
+
+        return ans;
+    }
+
+    static boolean palindrome(String s) {
+        return s.equals(reverseString(s));
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Stack s = new Stack();
+
+        s.push(10);
+        s.push(20);
+        s.push(30);
+
+        System.out.print("Stack: ");
+        s.display();
+
+        System.out.println("Top: " + s.peek());
+        System.out.println("Size: " + s.size());
+
+        s.pop();
+
+        System.out.print("After pop: ");
+        s.display();
+
+        System.out.println("Empty: " + s.isEmpty());
+
+        System.out.println("Reverse String: " +
+                Stack.reverseString("JAVA"));
+
+        System.out.println("Palindrome: " +
+                Stack.palindrome("MADAM"));
+
+        s.reverse();
+
+        System.out.print("Reversed Stack: ");
+        s.display();
+
+        System.out.println("Middle: " + s.middle());
+    }
+}
